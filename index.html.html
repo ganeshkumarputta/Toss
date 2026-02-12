@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Coin Toss</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #141e30, #243b55);
+        color: white;
+        padding-top: 80px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    .coin {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: radial-gradient(circle, gold, #d4af37);
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: bold;
+        margin: 40px auto;
+        transition: transform 1s;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .flip {
+        transform: rotateY(720deg);
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        background: gold;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    #result {
+        font-size: 32px;
+        margin-top: 30px;
+        font-weight: bold;
+        color: yellow;
+    }
+</style>
+</head>
+<body>
+
+<h1>Flip the Coin</h1>
+
+<div class="coin" id="coin">🪙</div>
+
+<button onclick="flipCoin()">Flip Coin</button>
+
+<div id="result"></div>
+
+<script>
+function flipCoin() {
+    const coin = document.getElementById("coin");
+    const result = document.getElementById("result");
+
+    coin.innerText = "🪙";
+    coin.classList.add("flip");
+    result.innerText = "";
+
+    setTimeout(() => {
+        coin.classList.remove("flip");
+        listenVoice();
+    }, 1000);
+}
+
+function listenVoice() {
+    const coin = document.getElementById("coin");
+    const result = document.getElementById("result");
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    // If browser doesn't support voice
+    if (!SpeechRecognition) {
+        normalFlip();
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.start();
+
+    let handled = false;
+
+    recognition.onresult = function(event) {
+        handled = true;
+        let spoken = event.results[0][0].transcript.toLowerCase();
+        let finalResult = "";
+
+        if (spoken.includes("head")) {
+            finalResult = "TAIL";
+        } 
+        else if (spoken.includes("tail")) {
+            finalResult = "HEAD";
+        } 
+        else {
+            normalFlip();
+            return;
+        }
+
+        coin.innerText = finalResult;
+        result.innerText = "Result: " + finalResult;
+    };
+
+    recognition.onerror = function() {
+        if (!handled) {
+            normalFlip();
+        }
+    };
+
+    // Timeout if no voice detected
+    setTimeout(() => {
+        if (!handled) {
+            recognition.stop();
+            normalFlip();
+        }
+    }, 3000);
+}
+
+function normalFlip() {
+    const coin = document.getElementById("coin");
+    const result = document.getElementById("result");
+
+    const random = Math.random() < 0.5 ? "HEAD" : "TAIL";
+    coin.innerText = random;
+    result.innerText = "Result: " + random;
+}
+</script>
+
+</body>
+</html>
