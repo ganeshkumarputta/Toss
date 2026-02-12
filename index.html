@@ -2,75 +2,188 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Coin Toss</title>
+<title>Heads or Tails</title>
+
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        text-align: center;
-        background: linear-gradient(to right, #141e30, #243b55);
-        color: white;
-        padding-top: 80px;
-    }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f2f2f2;
+    color: #222;
+}
 
-    h1 {
-        font-size: 40px;
-    }
+header {
+    padding: 40px 20px 10px;
+}
 
-    .coin {
-        width: 160px;
-        height: 160px;
-        border-radius: 50%;
-        background: radial-gradient(circle, gold, #d4af37);
-        color: black;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 28px;
-        font-weight: bold;
-        margin: 40px auto;
-        transition: transform 1s;
-        box-shadow: 0 0 20px rgba(0,0,0,0.5);
-    }
+h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
 
-    .flip {
-        transform: rotateY(720deg);
-    }
+.subtitle {
+    color: #666;
+    font-size: 18px;
+}
 
-    button {
-        padding: 12px 25px;
-        font-size: 18px;
-        border: none;
-        background: gold;
-        border-radius: 8px;
-        cursor: pointer;
-    }
+.counter {
+    margin: 20px 0;
+    font-size: 18px;
+}
 
-    #result {
-        font-size: 32px;
-        margin-top: 30px;
-        font-weight: bold;
-        color: yellow;
-    }
+.coin {
+    width: 220px;
+    height: 220px;
+    margin: 30px auto;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ff2ba6, #b10072);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: bold;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 1s;
+}
+
+.flip {
+    transform: rotateY(720deg);
+}
+
+button {
+    background: #ff2ba6;
+    color: white;
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.content {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 20px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature {
+    text-align: center;
+}
+
+.feature h3 {
+    margin: 10px 0;
+}
 </style>
 </head>
 <body>
 
-<h1>Flip the Coin</h1>
+<header>
+    <h1>Heads or Tails</h1>
+    <div class="subtitle">
+        Flip a virtual coin with this online and free app.
+    </div>
 
-<div class="coin" id="coin">🪙</div>
+    <div class="counter">
+        Heads: <span id="headsCount">0</span> 
+        &nbsp;&nbsp; 
+        Tails: <span id="tailsCount">0</span>
+    </div>
 
-<button onclick="flipCoin()">Flip Coin</button>
+    <div class="coin" id="coin">HEADS</div>
 
-<div id="result"></div>
+    <button onclick="flipCoin()">Flip the coin!</button>
+</header>
+
+<section class="content">
+<h2>How does Heads or Tails work?</h2>
+<p>
+You may flip a coin once in a while to make a big choice, or you may use a coin to solve a little problem in everyday life. If you want to toss a coin to make a decision, but don't have a penny in your pocket, you can flip an online or virtual coin.
+</p>
+
+<p>
+"Flip a Coin” is an online tool that allows you to flip a virtual coin in the air as if it were a real one, leaving the decision up to chance by simply choosing which option represents heads and which represents tails.
+</p>
+
+<p>
+Thanks to AppSorteos' Virtual Coin Flipper, you will always have a coin at hand to make decisions and let luck decide.
+</p>
+
+<h2>Toss a virtual coin</h2>
+<ol>
+<li>Choose which option will be heads and which will be tails.</li>
+<li>Click the button to flip the random coin.</li>
+<li>The winning option (heads or tails) will appear on the screen.</li>
+</ol>
+
+<div class="features">
+    <div class="feature">
+        <h3>Easy and fast</h3>
+        <p>Simple to use and shows results instantly.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Free tool</h3>
+        <p>Use it as often as you want.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Keep track</h3>
+        <p>Counts total heads and tails.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Always available</h3>
+        <p>No need to carry coins.</p>
+    </div>
+
+    <div class="feature">
+        <h3>No need to log in</h3>
+        <p>Just click and flip.</p>
+    </div>
+
+    <div class="feature">
+        <h3>100% Online</h3>
+        <p>No downloads required.</p>
+    </div>
+</div>
+
+<h2>History of the Coin Toss</h2>
+<p>
+Coin flipping has been around for a long time. The custom of deciding between two options by tossing a coin dates back to the Roman Empire.
+</p>
+
+<p>
+At that time, the terms "heads and tails" were used in reference to the images that appeared on ancient Roman silver coins.
+</p>
+
+<p>
+Today we use the expression "heads or tails," where heads usually refers to the head of a person and tails refers to the opposite side.
+</p>
+
+</section>
 
 <script>
+let heads = 0;
+let tails = 0;
+
 function flipCoin() {
     const coin = document.getElementById("coin");
-    const result = document.getElementById("result");
-
-    coin.innerText = "🪙";
     coin.classList.add("flip");
-    result.innerText = "";
 
     setTimeout(() => {
         coin.classList.remove("flip");
@@ -79,12 +192,8 @@ function flipCoin() {
 }
 
 function listenVoice() {
-    const coin = document.getElementById("coin");
-    const result = document.getElementById("result");
-
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    // If browser doesn't support voice
     if (!SpeechRecognition) {
         normalFlip();
         return;
@@ -102,27 +211,21 @@ function listenVoice() {
         let finalResult = "";
 
         if (spoken.includes("head")) {
-            finalResult = "TAIL";
-        } 
-        else if (spoken.includes("tail")) {
-            finalResult = "HEAD";
-        } 
-        else {
+            finalResult = "TAILS";
+        } else if (spoken.includes("tail")) {
+            finalResult = "HEADS";
+        } else {
             normalFlip();
             return;
         }
 
-        coin.innerText = finalResult;
-        result.innerText = "Result: " + finalResult;
+        showResult(finalResult);
     };
 
     recognition.onerror = function() {
-        if (!handled) {
-            normalFlip();
-        }
+        if (!handled) normalFlip();
     };
 
-    // Timeout if no voice detected
     setTimeout(() => {
         if (!handled) {
             recognition.stop();
@@ -132,12 +235,22 @@ function listenVoice() {
 }
 
 function normalFlip() {
-    const coin = document.getElementById("coin");
-    const result = document.getElementById("result");
+    const random = Math.random() < 0.5 ? "HEADS" : "TAILS";
+    showResult(random);
+}
 
-    const random = Math.random() < 0.5 ? "HEAD" : "TAIL";
-    coin.innerText = random;
-    result.innerText = "Result: " + random;
+function showResult(result) {
+    const coin = document.getElementById("coin");
+    coin.innerText = result;
+
+    if (result === "HEADS") {
+        heads = heads + 1;
+        document.getElementById("headsCount").innerText = heads;
+    } 
+    else if (result === "TAILS") {
+        tails = tails + 1;
+        document.getElementById("tailsCount").innerText = tails;
+    }
 }
 </script>
 
